@@ -154,6 +154,7 @@ const MaterialsModal = () => {
     },
   });
 
+
   const submitHandler = async (submitData) => {
     const payload = {
       code: submitData?.code,
@@ -196,7 +197,6 @@ const MaterialsModal = () => {
 
   const mapMaterialsToForm = () => {
     if (hasRun) return;
-    console.log("first run");
     const mapped = {
       code: materials?.code || "",
       name: materials?.name || "",
@@ -210,11 +210,12 @@ const MaterialsModal = () => {
       account_title: materials?.account_title?.map((item) => {
         return (
           accountTitleData?.find(
-            (account) => account?.id === item?.account_title_id
+            (account) => account?.id?.toString() === item?.account_title_id?.toString()
           ) || null
         );
       }),
     };
+
 
     Object.entries(mapped).forEach(([key, value]) => setValue(key, value));
     dispatch(setHasRun(true));

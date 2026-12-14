@@ -1,8 +1,9 @@
 import { useState } from "react";
 
-const useParamsHook = () => {
+const useParamsHook = (pending) => {
   const [params, setParams] = useState({
-    status: "active",
+    status: pending ? "pending" :"active",
+    page: 1,
     page: 1,
     per_page: 10,
     pagination: null,

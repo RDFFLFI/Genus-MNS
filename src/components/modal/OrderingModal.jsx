@@ -1,53 +1,49 @@
 import {
   Button,
   Dialog,
-  DialogContent,
-  Stack,
-  Typography,
-  TextField as MuiTextField,
-  IconButton,
-  Divider,
-  useMediaQuery,
   DialogActions,
-  Box,
+  DialogContent,
+  Divider,
+  IconButton,
+  TextField as MuiTextField,
+  Stack,
+  Typography
 } from "@mui/material";
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import { MobileDatePicker } from "@mui/x-date-pickers/MobileDatePicker";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import {
   resetModal,
   setHasRun,
-  setOrderingMobile,
-  setSelectedIndex,
+  setSelectedIndex
 } from "../../services/server/slice/modalSlice";
-import { MobileDatePicker } from "@mui/x-date-pickers/MobileDatePicker";
 
-import "../styles/ChangePassword.scss";
-import { Controller, useFieldArray, useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
+import { Controller, useFieldArray, useForm } from "react-hook-form";
 import orderingSchema from "../schema/orderingSchema";
+import "../styles/ChangePassword.scss";
 
+import CloseIcon from "@mui/icons-material/Close";
+import DeleteForeverOutlinedIcon from "@mui/icons-material/DeleteForeverOutlined";
 import RemoveCircleOutlineOutlinedIcon from "@mui/icons-material/RemoveCircleOutlineOutlined";
 import ShoppingCartCheckoutOutlinedIcon from "@mui/icons-material/ShoppingCartCheckoutOutlined";
 import ThumbUpOutlinedIcon from "@mui/icons-material/ThumbUpOutlined";
 import UpdateOutlinedIcon from "@mui/icons-material/UpdateOutlined";
-import DeleteForeverOutlinedIcon from "@mui/icons-material/DeleteForeverOutlined";
-import CloseIcon from "@mui/icons-material/Close";
 
-import AppTextBox from "../custom/AppTextBox";
-import { decodeUser, getCustomer } from "../../services/functions/saveUser";
-import Autocomplete from "../custom/AutoComplete";
 import dayjs from "dayjs";
+import { decodeUser, getCustomer } from "../../services/functions/saveUser";
+import useParamsHook from "../../services/hooks/useParamsHook";
 import {
   useLazyMaterialsQuery,
   useMaterialsQuery,
 } from "../../services/server/api/materialsAPI";
-import useParamsHook from "../../services/hooks/useParamsHook";
+import AppTextBox from "../custom/AppTextBox";
+import Autocomplete from "../custom/AutoComplete";
 import EnterRemarks from "../custom/EnterRemarks";
 
 import {
   handleScroll,
-  hasOrderChanged,
-  hasOrderChangedApprover,
+  hasOrderChangedApprover
 } from "../../services/functions/reusableFunctions";
 
 import {
@@ -55,7 +51,11 @@ import {
   mapOrderingPayload,
 } from "../../services/functions/dataMapping";
 
-import { useSnackbar } from "notistack";
+import useParamsHookOrdering from "../../services/hooks/useParamsHookOrdering";
+import {
+  useLazyOneChargingQuery,
+  useOneChargingQuery,
+} from "../../services/server/api/oneChargingAPI";
 import {
   setApprove,
   setArchive,
@@ -66,33 +66,28 @@ import {
   setServe,
   setUpdate,
 } from "../../services/server/slice/promptSlice";
-import CreateOrderPrompt from "../custom/CreateOrderPrompt";
 import {
   setAssetData,
   setChargingData,
   setMaterialsData,
 } from "../../services/server/slice/valuesSlice";
-import {
-  useLazyOneChargingQuery,
-  useOneChargingQuery,
-} from "../../services/server/api/oneChargingAPI";
-import useParamsHookOrdering from "../../services/hooks/useParamsHookOrdering";
+import CreateOrderPrompt from "../custom/CreateOrderPrompt";
 
 import warningImg from "../../assets/svg/warning.svg";
-import AppPrompt from "../custom/AppPrompt";
-import {
-  resetPrompt,
-  setWarning,
-} from "../../services/server/slice/promptSlice";
 import {
   cutOffGet,
   disableApprove,
 } from "../../services/functions/dateChecker";
+import { FetchDataFn } from "../../services/functions/FetchDataFn";
 import {
   useAssetsQuery,
   useLazyAssetsQuery,
 } from "../../services/server/api/assetsAPI";
-import { FetchDataFn } from "../../services/functions/FetchDataFn";
+import {
+  resetPrompt,
+  setWarning,
+} from "../../services/server/slice/promptSlice";
+import AppPrompt from "../custom/AppPrompt";
 import OrderingModalMobile from "./OrderingModalMobile";
 
 const OrderingModal = () => {
@@ -199,8 +194,8 @@ const OrderingModal = () => {
       charging: approveOrdering
         ? submitData?.charging
         : chargingData?.find(
-            (charge) => charge?.code === submitData?.charging?.charging_code
-          ),
+          (charge) => charge?.code === submitData?.charging?.charging_code
+        ),
     };
 
     const payload = {
@@ -459,7 +454,7 @@ const OrderingModal = () => {
               />
               {/* {isLaptop && ( */}
               <Autocomplete
-                disabled
+                // disabled
                 control={control}
                 name={"customer"}
                 options={

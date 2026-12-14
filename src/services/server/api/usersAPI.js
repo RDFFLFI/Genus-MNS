@@ -11,6 +11,15 @@ export const usersAPI = serverAPI.injectEndpoints({
       }),
       providesTags: ["Users"],
     }),
+        pendingUsers: builder.query({
+      transformErrorResponse: (response) => response,
+      query: (payload) => ({
+        url: `/charging/one_rdf_user`,
+        method: "GET",
+        params: payload,
+      }),
+      providesTags: ["Users"],
+    }),
     createUser: builder.mutation({
       query: (payload) => ({
         url: `/user`,
@@ -58,6 +67,8 @@ export const usersAPI = serverAPI.injectEndpoints({
 export const {
   useUsersQuery,
   useLazyUsersQuery,
+    usePendingUsersQuery,
+  useLazyPendingUsersQuery,
   useCreateUserMutation,
   useUpdateUserMutation,
   useArchiveUserMutation,
